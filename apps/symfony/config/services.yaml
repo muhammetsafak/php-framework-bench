@@ -1,0 +1,21 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  App\:
+    resource: '../src/'
+    exclude:
+      - '../src/Kernel.php'
+      - '../src/EventListener/'
+
+  App\Controller\:
+    resource: '../src/Controller/'
+    tags: ['controller.service_arguments']
+
+  # Five listeners, one per layer — Symfony's documented stand-in for middleware.
+  app.layer.1: { class: App\EventListener\Layer, arguments: [1], tags: [{ name: kernel.event_listener, event: kernel.response }] }
+  app.layer.2: { class: App\EventListener\Layer, arguments: [2], tags: [{ name: kernel.event_listener, event: kernel.response }] }
+  app.layer.3: { class: App\EventListener\Layer, arguments: [3], tags: [{ name: kernel.event_listener, event: kernel.response }] }
+  app.layer.4: { class: App\EventListener\Layer, arguments: [4], tags: [{ name: kernel.event_listener, event: kernel.response }] }
+  app.layer.5: { class: App\EventListener\Layer, arguments: [5], tags: [{ name: kernel.event_listener, event: kernel.response }] }

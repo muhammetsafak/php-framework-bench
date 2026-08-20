@@ -1,0 +1,9 @@
+apps/*/vendor
+apps/*/node_modules
+apps/*/var
+apps/*/storage/framework/cache
+apps/*/writable/cache
+apps/.scaffold-*.log
+apps/.extras-*.log
+results
+.git

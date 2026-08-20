@@ -1,0 +1,188 @@
+#!/usr/bin/env bash
+# Orchestrator for the PHP framework benchmark.
+#
+# Protocol, in one place so the report can quote it:
+#   * one candidate runs at a time; nothing else shares its cores
+#   * app (php-fpm), nginx, mysql and the load generator sit on disjoint cpusets
+#   * every repetition re-creates the app container from a cold image, warms it
+#     up, then runs all scenarios back to back
+#   * candidate order is reshuffled every repetition so thermal drift cannot
+#     settle on one framework
+#   * raw oha JSON is kept verbatim; the report script derives medians from it
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+NET=pfbnet
+STAMP="${STAMP:-$(date -u +%Y-%m-%d)}"
+OUT="$ROOT/results/$STAMP"
+
+CPUS_APP="${CPUS_APP:-0-3}"
+CPUS_NGINX="${CPUS_NGINX:-4-5}"
+CPUS_DB="${CPUS_DB:-6-7}"
+CPUS_LOAD="${CPUS_LOAD:-8-11}"
+
+MYSQL_ROOT_PASSWORD=bench
+MYSQL_DATABASE=bench
+
+FRAMEWORKS=($(jq -r '.frameworks[]' bench/scenarios.json))
+SCENARIOS=($(jq -r '.scenarios[].id' bench/scenarios.json))
+
+conns=$(jq -r '.load.connections' bench/scenarios.json)
+duration=$(jq -r '.load.duration' bench/scenarios.json)
+reps=$(jq -r '.load.repetitions' bench/scenarios.json)
+warmup=$(jq -r '.load.warmupSeconds' bench/scenarios.json)
+cooldown=$(jq -r '.load.cooldownSeconds' bench/scenarios.json)
+
+scenario_path() { jq -r --arg id "$1" '.scenarios[] | select(.id==$id) | .path' bench/scenarios.json; }
+
+log() { printf '[%s] %s\n' "$(date -u +%H:%M:%S)" "$*" >&2; }
+
+cleanup_containers() {
+  docker rm -f pfb-app pfb-nginx >/dev/null 2>&1 || true
+}
+
+start_db() {
+  docker rm -f pfb-db >/dev/null 2>&1 || true
+  log "starting mysql"
+  docker run -d --name pfb-db --network "$NET" --network-alias db \
+    --cpuset-cpus "$CPUS_DB" --memory 2g \
+    -e MYSQL_ROOT_PASSWORD="$MYSQL_ROOT_PASSWORD" \
+    -e MYSQL_DATABASE="$MYSQL_DATABASE" \
+    -v "$ROOT/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro" \
+    mysql:8.4 \
+    --skip-log-bin --innodb-buffer-pool-size=512M --max-connections=500 >/dev/null
+
+  log "waiting for mysql to accept connections"
+  for _ in $(seq 1 120); do
+    if docker exec pfb-db mysqladmin ping -h127.0.0.1 -uroot -p"$MYSQL_ROOT_PASSWORD" >/dev/null 2>&1; then
+      # the init script runs after the first ping succeeds; wait for the rows
+      for _ in $(seq 1 60); do
+        n=$(docker exec pfb-db mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -N -B -e \
+              "SELECT COUNT(*) FROM ${MYSQL_DATABASE}.world" 2>/dev/null || echo 0)
+        [ "$n" = "10000" ] && { log "mysql ready, world=$n rows"; return 0; }
+        sleep 1
+      done
+    fi
+    sleep 1
+  done
+  log "FATAL: mysql never became ready"
+  return 1
+}
+
+start_app() {
+  local fw="$1"
+  cleanup_containers
+  docker run -d --name pfb-app --network "$NET" --network-alias app \
+    --cpuset-cpus "$CPUS_APP" --memory 1g \
+    -e DB_HOST=db -e DB_NAME="$MYSQL_DATABASE" -e DB_USER=root -e DB_PASS="$MYSQL_ROOT_PASSWORD" \
+    "pfb/app:$fw" >/dev/null
+  docker run -d --name pfb-nginx --network "$NET" --network-alias nginx \
+    --cpuset-cpus "$CPUS_NGINX" --memory 256m \
+    pfb/nginx >/dev/null
+}
+
+# Fails loudly rather than benchmarking a 500 page.
+verify_app() {
+  local fw="$1" ok=0
+  for _ in $(seq 1 40); do
+    if docker run --rm --network "$NET" pfb/load \
+        "oha -n 1 -c 1 --no-tui --output-format json http://nginx/json" >/dev/null 2>&1; then ok=1; break; fi
+    sleep 1
+  done
+  [ "$ok" = 1 ] || { log "FATAL: $fw never answered /json"; return 1; }
+
+  for s in "${SCENARIOS[@]}"; do
+    local p; p="$(scenario_path "$s")"
+    local body status
+    body=$(docker run --rm --network "$NET" --entrypoint curl pfb/load -s -o /tmp/b -w '%{http_code}' "http://nginx$p" 2>/dev/null || echo 000)
+    status="$body"
+    if [ "$status" != "200" ]; then
+      log "WARN: $fw $s returned HTTP $status"
+      echo "{\"framework\":\"$fw\",\"scenario\":\"$s\",\"status\":\"$status\"}" >> "$OUT/anomalies.jsonl"
+    fi
+  done
+}
+
+run_one() {
+  local fw="$1" scenario="$2" rep="$3" c="$4" d="$5" tag="$6"
+  local path; path="$(scenario_path "$scenario")"
+  local file="$OUT/raw/${tag}_${fw}_${scenario}_c${c}_r${rep}.json"
+  docker run --rm --network "$NET" --cpuset-cpus "$CPUS_LOAD" --memory 512m pfb/load \
+    "oha -z $d -c $c --no-tui --output-format json --latency-correction --disable-color http://nginx$path" \
+    > "$file" 2>"$OUT/raw/${tag}_${fw}_${scenario}_c${c}_r${rep}.err" || {
+      log "WARN: oha failed for $fw/$scenario/c$c/r$rep"
+      echo "{\"framework\":\"$fw\",\"scenario\":\"$scenario\",\"rep\":$rep,\"error\":\"oha-failed\"}" >> "$OUT/anomalies.jsonl"
+      return 0
+    }
+}
+
+# Warm-up hits both a data-free and a database route, so that opcache is filled
+# and every php-fpm worker already holds a MySQL connection before the first
+# measured request. Its own requests are discarded.
+warm() {
+  local d="$1"
+  for path in /json /db /template; do
+    docker run --rm --network "$NET" --cpuset-cpus "$CPUS_LOAD" pfb/load \
+      "oha -z ${d}s -c 32 --no-tui --output-format json http://nginx$path" >/dev/null 2>&1 || true
+  done
+}
+
+shuffled() { printf '%s\n' "${FRAMEWORKS[@]}" | awk 'BEGIN{srand('"$1"')} {print rand()"\t"$0}' | sort -k1,1n | cut -f2; }
+
+main() {
+  local mode="${1:---all}"
+  mkdir -p "$OUT/raw"
+  : > "$OUT/anomalies.jsonl"
+  docker network create "$NET" >/dev/null 2>&1 || true
+  trap 'cleanup_containers; docker rm -f pfb-db >/dev/null 2>&1 || true' EXIT
+
+  start_db
+
+  if [ "$mode" = "--smoke" ]; then
+    local fw="${2:-slim}"
+    log "smoke: $fw"
+    start_app "$fw"; verify_app "$fw"
+    run_one "$fw" json 1 16 5s smoke
+    jq -r '"rps=" + (.summary.requestsPerSec|tostring) + " p99=" + (.latencyPercentiles.p99|tostring)' \
+      "$OUT/raw/smoke_${fw}_json_c16_r1.json" || cat "$OUT/raw/smoke_${fw}_json_c16_r1.json"
+    return 0
+  fi
+
+  for rep in $(seq 1 "$reps"); do
+    for fw in $(shuffled "$rep"); do
+      log "rep $rep/$reps — $fw"
+      start_app "$fw"
+      verify_app "$fw" || { echo "{\"framework\":\"$fw\",\"rep\":$rep,\"error\":\"never-ready\"}" >> "$OUT/anomalies.jsonl"; continue; }
+      warm "$warmup"
+      for s in "${SCENARIOS[@]}"; do
+        run_one "$fw" "$s" "$rep" "$conns" "$duration" main
+        sleep "$cooldown"
+      done
+      cleanup_containers
+    done
+  done
+
+  # Saturation sweep — only the json scenario, several connection levels.
+  local sweep_scenario sweep_dur sweep_reps
+  sweep_scenario=$(jq -r '.sweep.scenario' bench/scenarios.json)
+  sweep_dur=$(jq -r '.sweep.duration' bench/scenarios.json)
+  sweep_reps=$(jq -r '.sweep.repetitions' bench/scenarios.json)
+  for rep in $(seq 1 "$sweep_reps"); do
+    for fw in $(shuffled "$((rep + 100))"); do
+      log "sweep rep $rep/$sweep_reps — $fw"
+      start_app "$fw"; verify_app "$fw" || continue
+      warm 3
+      for c in $(jq -r '.sweep.connections[]' bench/scenarios.json); do
+        run_one "$fw" "$sweep_scenario" "$rep" "$c" "$sweep_dur" sweep
+        sleep 3
+      done
+      cleanup_containers
+    done
+  done
+
+  log "done — raw output in $OUT/raw"
+}
+
+main "$@"

@@ -1,0 +1,11 @@
+{
+  "name": "bench/phalcon",
+  "type": "project",
+  "description": "Phalcon candidate. Phalcon is a C extension, so there is nothing to install: the framework is already in the PHP binary. That is the whole point of the comparison.",
+  "require": {
+    "php": "~8.4.0",
+    "ext-phalcon": "^5.19"
+  },
+  "autoload": { "psr-4": { "Bench\\": "app/" } },
+  "config": { "sort-packages": true }
+}

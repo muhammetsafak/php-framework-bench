@@ -1,0 +1,25 @@
+{
+  "scenarios": [
+    { "id": "plaintext", "path": "/plaintext",     "what": "text/plain response, no serialisation, no data layer" },
+    { "id": "json",      "path": "/json",          "what": "JSON serialisation of a one-key payload" },
+    { "id": "route",     "path": "/route/4242",    "what": "dispatch of the 47th of 50 registered routes, one path parameter" },
+    { "id": "db",        "path": "/db",            "what": "one row by primary key through the framework's own data layer" },
+    { "id": "dblist",    "path": "/db/list?n=20",  "what": "20 rows through the same data layer" },
+    { "id": "template",  "path": "/template",      "what": "100 rows rendered by the framework's own template engine, escaping on, no database" },
+    { "id": "pipeline",  "path": "/pipeline",      "what": "five middleware layers, each adding a response header" }
+  ],
+  "frameworks": ["laravel", "symfony", "codeigniter", "yii2", "phalcon", "laminas", "slim"],
+  "load": {
+    "connections": 64,
+    "duration": "30s",
+    "repetitions": 5,
+    "warmupSeconds": 5,
+    "cooldownSeconds": 5
+  },
+  "sweep": {
+    "scenario": "json",
+    "connections": [8, 32, 64, 128, 256],
+    "duration": "15s",
+    "repetitions": 3
+  }
+}
