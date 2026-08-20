@@ -123,7 +123,18 @@ run_one() {
     > "$file" 2>/dev/null || {
       log "WARN: oha failed for $fw/$scenario/c$c/r$rep"
       echo "{\"framework\":\"$fw\",\"scenario\":\"$scenario\",\"rep\":$rep,\"error\":\"oha-failed\"}" >> "$OUT/anomalies.jsonl"
+      return 0
     }
+
+  # A run that answered anything other than 200 is not a measurement of the
+  # framework, it is a measurement of whatever broke. Surface it while the run
+  # is still going rather than at report time.
+  local nonok
+  nonok=$(jq '[.statusCodeDistribution | to_entries[] | select(.key != "200") | .value] | add // 0' "$file" 2>/dev/null || echo 0)
+  if [ "${nonok:-0}" != "0" ]; then
+    log "WARN: $fw/$scenario/r$rep returned $nonok non-200 responses"
+    echo "{\"framework\":\"$fw\",\"scenario\":\"$scenario\",\"rep\":$rep,\"nonOk\":$nonok,\"statuses\":$(jq -c '.statusCodeDistribution' "$file")}" >> "$OUT/anomalies.jsonl"
+  fi
 }
 
 # Fills opcache and gives every php-fpm worker a live MySQL connection before

@@ -31,7 +31,16 @@ function bench_pdo(): PDO
             sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', getenv('DB_HOST') ?: 'db', getenv('DB_NAME') ?: 'bench'),
             getenv('DB_USER') ?: 'root',
             getenv('DB_PASS') ?: 'bench',
-            [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_EMULATE_PREPARES => false],
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_EMULATE_PREPARES => false,
+                // Without this, php-fpm opens a fresh TCP connection to MySQL on
+                // every request and runs the container out of ephemeral ports at
+                // a few thousand requests a second. Persistent connections are
+                // the documented answer for php-fpm; all seven candidates use
+                // them, so /db measures the data layer and not port churn.
+                PDO::ATTR_PERSISTENT => true,
+            ],
         );
     }
     return $pdo;

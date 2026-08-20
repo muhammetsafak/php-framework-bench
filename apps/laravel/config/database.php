@@ -59,9 +59,12 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
+            // php-fpm would otherwise open a new MySQL connection per request
+            // and exhaust the container's ephemeral ports; see the note in
+            // apps/slim/public/index.php.
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            ]) + [PDO::ATTR_PERSISTENT => true] : [],
         ],
 
         'mariadb' => [
@@ -79,9 +82,12 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
+            // php-fpm would otherwise open a new MySQL connection per request
+            // and exhaust the container's ephemeral ports; see the note in
+            // apps/slim/public/index.php.
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            ]) + [PDO::ATTR_PERSISTENT => true] : [],
         ],
 
         'pgsql' => [
