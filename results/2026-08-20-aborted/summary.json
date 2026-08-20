@@ -1,0 +1,892 @@
+{
+  "stamp": "2026-08-20",
+  "summary": [
+    {
+      "tag": "main",
+      "framework": "phalcon",
+      "scenario": "db",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2330.3,
+      "p50": 2.47,
+      "p95": 4.5,
+      "p99": 5.58,
+      "worst": 26334.53,
+      "rpsSpreadPct": 16.7,
+      "nonOkTotal": 82965,
+      "errors": [
+        "63× aborted due to deadline",
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "yii2",
+      "scenario": "db",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2314.1,
+      "p50": 2.06,
+      "p95": 4.36,
+      "p99": 5.55,
+      "worst": 26503.39,
+      "rpsSpreadPct": 20.9,
+      "nonOkTotal": 81741,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "symfony",
+      "scenario": "db",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2247,
+      "p50": 2.66,
+      "p95": 5.22,
+      "p99": 6.55,
+      "worst": 28141.1,
+      "rpsSpreadPct": 2.3,
+      "nonOkTotal": 77890,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laminas",
+      "scenario": "db",
+      "connections": 64,
+      "repetitions": 3,
+      "usableRepetitions": 3,
+      "rps": 2161.1,
+      "p50": 2.62,
+      "p95": 5.55,
+      "p99": 6.66,
+      "worst": 26045.92,
+      "rpsSpreadPct": 11.2,
+      "nonOkTotal": 113884,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "slim",
+      "scenario": "db",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2150.3,
+      "p50": 1.96,
+      "p95": 4.33,
+      "p99": 5.41,
+      "worst": 20323.81,
+      "rpsSpreadPct": 4.2,
+      "nonOkTotal": 71821,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "codeigniter",
+      "scenario": "db",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2120.1,
+      "p50": 2.75,
+      "p95": 5.2,
+      "p99": 6.3,
+      "worst": 27086.72,
+      "rpsSpreadPct": 0.9,
+      "nonOkTotal": 70344,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laravel",
+      "scenario": "db",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 1818.3,
+      "p50": 3.57,
+      "p95": 7.47,
+      "p99": 9.23,
+      "worst": 29933.78,
+      "rpsSpreadPct": 1.8,
+      "nonOkTotal": 52128,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "slim",
+      "scenario": "dblist",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2207.5,
+      "p50": 2.82,
+      "p95": 4.93,
+      "p99": 6.26,
+      "worst": 26338.46,
+      "rpsSpreadPct": 6.6,
+      "nonOkTotal": 120584,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "phalcon",
+      "scenario": "dblist",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2123.8,
+      "p50": 3.14,
+      "p95": 4.91,
+      "p99": 6.04,
+      "worst": 27401.01,
+      "rpsSpreadPct": 2.2,
+      "nonOkTotal": 120310,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "yii2",
+      "scenario": "dblist",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 1898,
+      "p50": 2.42,
+      "p95": 4.96,
+      "p99": 6.37,
+      "worst": 29775.56,
+      "rpsSpreadPct": 15,
+      "nonOkTotal": 101213,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laminas",
+      "scenario": "dblist",
+      "connections": 64,
+      "repetitions": 3,
+      "usableRepetitions": 3,
+      "rps": 1883.6,
+      "p50": 3.95,
+      "p95": 6.15,
+      "p99": 7.41,
+      "worst": 29672.64,
+      "rpsSpreadPct": 13.7,
+      "nonOkTotal": 147954,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "codeigniter",
+      "scenario": "dblist",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 1836.8,
+      "p50": 4.02,
+      "p95": 6.15,
+      "p99": 7.31,
+      "worst": 29834.94,
+      "rpsSpreadPct": 1.2,
+      "nonOkTotal": 102900,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "symfony",
+      "scenario": "dblist",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 1813.8,
+      "p50": 3.59,
+      "p95": 5.87,
+      "p99": 7.05,
+      "worst": 29845.11,
+      "rpsSpreadPct": 4.7,
+      "nonOkTotal": 98093,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laravel",
+      "scenario": "dblist",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 1322.7,
+      "p50": 4.92,
+      "p95": 7.7,
+      "p99": 9.18,
+      "worst": 27816.47,
+      "rpsSpreadPct": 5.5,
+      "nonOkTotal": 74222,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "phalcon",
+      "scenario": "json",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 14898.6,
+      "p50": 0.46,
+      "p95": 0.74,
+      "p99": 0.95,
+      "worst": 4915.03,
+      "rpsSpreadPct": 2.7,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "symfony",
+      "scenario": "json",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 8862.8,
+      "p50": 0.47,
+      "p95": 0.85,
+      "p99": 0.94,
+      "worst": 20843.27,
+      "rpsSpreadPct": 87.8,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "slim",
+      "scenario": "json",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 8683.8,
+      "p50": 0.24,
+      "p95": 0.43,
+      "p99": 0.52,
+      "worst": 3370.38,
+      "rpsSpreadPct": 151.5,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laravel",
+      "scenario": "json",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 5577.9,
+      "p50": 1.02,
+      "p95": 2,
+      "p99": 2.67,
+      "worst": 13114.18,
+      "rpsSpreadPct": 10.4,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "codeigniter",
+      "scenario": "json",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 5070.9,
+      "p50": 0.71,
+      "p95": 1.8,
+      "p99": 1.88,
+      "worst": 18979.78,
+      "rpsSpreadPct": 34.7,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laminas",
+      "scenario": "json",
+      "connections": 64,
+      "repetitions": 3,
+      "usableRepetitions": 3,
+      "rps": 3101.5,
+      "p50": 0.83,
+      "p95": 1.43,
+      "p99": 2.14,
+      "worst": 14430.49,
+      "rpsSpreadPct": 161.3,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "yii2",
+      "scenario": "json",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2222.8,
+      "p50": 0.34,
+      "p95": 0.59,
+      "p99": 0.73,
+      "worst": 3864,
+      "rpsSpreadPct": 8.3,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "phalcon",
+      "scenario": "pipeline",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 11931.4,
+      "p50": 0.45,
+      "p95": 0.74,
+      "p99": 0.94,
+      "worst": 4620.1,
+      "rpsSpreadPct": 46.2,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "yii2",
+      "scenario": "pipeline",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 10357.6,
+      "p50": 0.35,
+      "p95": 0.6,
+      "p99": 0.73,
+      "worst": 4497.12,
+      "rpsSpreadPct": 153.1,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laminas",
+      "scenario": "pipeline",
+      "connections": 64,
+      "repetitions": 3,
+      "usableRepetitions": 3,
+      "rps": 7950.3,
+      "p50": 0.87,
+      "p95": 1.51,
+      "p99": 2.23,
+      "worst": 7912.95,
+      "rpsSpreadPct": 74,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "symfony",
+      "scenario": "pipeline",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 7471.1,
+      "p50": 0.57,
+      "p95": 0.88,
+      "p99": 0.95,
+      "worst": 4797.05,
+      "rpsSpreadPct": 144.7,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "slim",
+      "scenario": "pipeline",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 6968.9,
+      "p50": 0.25,
+      "p95": 0.44,
+      "p99": 0.56,
+      "worst": 3430.62,
+      "rpsSpreadPct": 129.2,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laravel",
+      "scenario": "pipeline",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 5713.3,
+      "p50": 1.36,
+      "p95": 2.11,
+      "p99": 3.09,
+      "worst": 10721.42,
+      "rpsSpreadPct": 0.8,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "codeigniter",
+      "scenario": "pipeline",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2808.1,
+      "p50": 0.74,
+      "p95": 1.89,
+      "p99": 1.96,
+      "worst": 19947.77,
+      "rpsSpreadPct": 49,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "slim",
+      "scenario": "plaintext",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 13342.3,
+      "p50": 0.24,
+      "p95": 0.42,
+      "p99": 0.53,
+      "worst": 11772.35,
+      "rpsSpreadPct": 23.2,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "symfony",
+      "scenario": "plaintext",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 12229,
+      "p50": 0.49,
+      "p95": 0.86,
+      "p99": 0.94,
+      "worst": 6852.01,
+      "rpsSpreadPct": 7.5,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "phalcon",
+      "scenario": "plaintext",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 11168.4,
+      "p50": 0.39,
+      "p95": 0.73,
+      "p99": 0.89,
+      "worst": 18325.72,
+      "rpsSpreadPct": 63.7,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laminas",
+      "scenario": "plaintext",
+      "connections": 64,
+      "repetitions": 3,
+      "usableRepetitions": 3,
+      "rps": 8037.2,
+      "p50": 0.78,
+      "p95": 1.43,
+      "p99": 2.15,
+      "worst": 10879.36,
+      "rpsSpreadPct": 63.5,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "yii2",
+      "scenario": "plaintext",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 7693.4,
+      "p50": 0.3,
+      "p95": 0.55,
+      "p99": 0.66,
+      "worst": 4248.84,
+      "rpsSpreadPct": 124.6,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "codeigniter",
+      "scenario": "plaintext",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 4429.8,
+      "p50": 0.73,
+      "p95": 1.77,
+      "p99": 1.85,
+      "worst": 10485.33,
+      "rpsSpreadPct": 86,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laravel",
+      "scenario": "plaintext",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 3886.9,
+      "p50": 0.73,
+      "p95": 1.94,
+      "p99": 2.4,
+      "worst": 17133.69,
+      "rpsSpreadPct": 94.2,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "phalcon",
+      "scenario": "route",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 9933.7,
+      "p50": 0.4,
+      "p95": 0.73,
+      "p99": 0.89,
+      "worst": 7293.77,
+      "rpsSpreadPct": 98.7,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "symfony",
+      "scenario": "route",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 7368.6,
+      "p50": 0.61,
+      "p95": 0.92,
+      "p99": 1,
+      "worst": 7638.08,
+      "rpsSpreadPct": 131.9,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laravel",
+      "scenario": "route",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 4299.3,
+      "p50": 1.3,
+      "p95": 2.02,
+      "p99": 2.62,
+      "worst": 13254.5,
+      "rpsSpreadPct": 68.1,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline",
+        "63× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laminas",
+      "scenario": "route",
+      "connections": 64,
+      "repetitions": 3,
+      "usableRepetitions": 3,
+      "rps": 3735,
+      "p50": 0.85,
+      "p95": 1.49,
+      "p99": 2.19,
+      "worst": 9153.46,
+      "rpsSpreadPct": 163.1,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "codeigniter",
+      "scenario": "route",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 3443,
+      "p50": 0.72,
+      "p95": 1.85,
+      "p99": 1.92,
+      "worst": 19633.52,
+      "rpsSpreadPct": 29.9,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "slim",
+      "scenario": "route",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2272.2,
+      "p50": 0.24,
+      "p95": 0.43,
+      "p99": 0.53,
+      "worst": 2757.24,
+      "rpsSpreadPct": 14.2,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "yii2",
+      "scenario": "route",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2151.8,
+      "p50": 0.38,
+      "p95": 0.61,
+      "p99": 0.75,
+      "worst": 3072.08,
+      "rpsSpreadPct": 1.6,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "phalcon",
+      "scenario": "template",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 10402.7,
+      "p50": 0.72,
+      "p95": 1.1,
+      "p99": 1.18,
+      "worst": 6017.72,
+      "rpsSpreadPct": 2,
+      "nonOkTotal": 0,
+      "errors": [
+        "63× aborted due to deadline",
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "yii2",
+      "scenario": "template",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 9867.6,
+      "p50": 0.41,
+      "p95": 0.67,
+      "p99": 0.76,
+      "worst": 4447.28,
+      "rpsSpreadPct": 134,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laminas",
+      "scenario": "template",
+      "connections": 64,
+      "repetitions": 3,
+      "usableRepetitions": 3,
+      "rps": 7415.9,
+      "p50": 0.94,
+      "p95": 1.67,
+      "p99": 2.47,
+      "worst": 8788.62,
+      "rpsSpreadPct": 66,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "symfony",
+      "scenario": "template",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 6567.7,
+      "p50": 0.65,
+      "p95": 1.19,
+      "p99": 1.28,
+      "worst": 13503.83,
+      "rpsSpreadPct": 91.3,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "laravel",
+      "scenario": "template",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 4814.4,
+      "p50": 1.13,
+      "p95": 2.2,
+      "p99": 2.7,
+      "worst": 14696.94,
+      "rpsSpreadPct": 6.9,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "codeigniter",
+      "scenario": "template",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 4768.4,
+      "p50": 1.34,
+      "p95": 2.05,
+      "p99": 2.13,
+      "worst": 19802.03,
+      "rpsSpreadPct": 38.5,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    },
+    {
+      "tag": "main",
+      "framework": "slim",
+      "scenario": "template",
+      "connections": 64,
+      "repetitions": 2,
+      "usableRepetitions": 2,
+      "rps": 2607.8,
+      "p50": 0.3,
+      "p95": 0.56,
+      "p99": 0.77,
+      "worst": 3168.64,
+      "rpsSpreadPct": 35.3,
+      "nonOkTotal": 0,
+      "errors": [
+        "64× aborted due to deadline"
+      ]
+    }
+  ],
+  "anomalies": [],
+  "staticMetrics": null
+}
