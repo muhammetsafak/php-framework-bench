@@ -158,6 +158,39 @@ main() {
 
   start_db
 
+  # Top-up pass. The estimator is the best of N repetitions, so a cell whose
+  # repetitions were all caught in the host's slow regime is under-reported —
+  # visible when a candidate's throughput contradicts its own latency. This mode
+  # adds repetitions to named cells only, under the same protocol and numbered
+  # above the main run so nothing is overwritten. Cells are chosen by a rule
+  # (too few clean repetitions), never by whether the number came out nicely.
+  if [ "$mode" = "--topup" ]; then
+    local extra="${TOPUP_REPS:-6}"
+    shift
+    local pairs=("$@")
+    [ ${#pairs[@]} -gt 0 ] || { log "FATAL: --topup needs framework:scenario pairs"; return 1; }
+    local fws
+    fws=$(printf '%s\n' "${pairs[@]}" | cut -d: -f1 | sort -u)
+    for rep in $(seq 10 $((9 + extra))); do
+      for fw in $fws; do
+        log "topup rep $rep — $fw"
+        start_app "$fw"
+        verify_app "$fw" || continue
+        warm "$warmup"
+        probe "$fw" "$rep" before
+        for pair in "${pairs[@]}"; do
+          [ "${pair%%:*}" = "$fw" ] || continue
+          run_one "$fw" "${pair##*:}" "$rep" "$conns" "$duration" main
+          sleep "$cooldown"
+        done
+        probe "$fw" "$rep" after
+        cleanup_containers
+      done
+    done
+    log "topup done"
+    return 0
+  fi
+
   if [ "$mode" = "--smoke" ]; then
     local fw="${2:-slim}"
     log "smoke: $fw"

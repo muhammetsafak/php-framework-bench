@@ -107,6 +107,11 @@ for (const [k, rs] of groups) {
     rpsMedian: round(med),                // secondary: typical run on this host
     rpsWorst: round(Math.min(...rpsValues)),
     medianToBestPct: round((med / best.rps) * 100, 1),
+    // How often the machine actually let this scenario run at capacity. The
+    // host shows an episodic slow regime on the application cores that the
+    // nginx-only probe does not see; this is the number that says how much of
+    // the run was affected, instead of leaving it as an impression.
+    repsWithin20PctOfBest: rpsValues.filter((v) => v >= best.rps * 0.8).length,
     bestRep: best.rep,
     hostCapacityAtBestRun: round(probeRatio, 3),
     p50: best.p50, p95: best.p95, p99: best.p99, worst: best.worst,
@@ -137,7 +142,8 @@ writeFileSync(join(dir, 'summary.json'),
   JSON.stringify({ stamp, estimator: 'best-of-N with median and spread', probeSummary, summary, anomalies, staticMetrics }, null, 2));
 
 const cols = ['tag', 'framework', 'scenario', 'connections', 'rps', 'rpsMedian', 'rpsWorst',
-  'medianToBestPct', 'p50', 'p95', 'p99', 'worst', 'usableRepetitions', 'nonOkTotal', 'hostCapacityAtBestRun'];
+  'medianToBestPct', 'repsWithin20PctOfBest', 'p50', 'p95', 'p99', 'worst', 'usableRepetitions',
+  'nonOkTotal', 'hostCapacityAtBestRun'];
 writeFileSync(join(dir, 'summary.csv'),
   [cols.join(','), ...summary.map((r) => cols.map((c) => r[c] ?? '').join(','))].join('\n') + '\n');
 
@@ -151,7 +157,8 @@ for (const s of [...new Set(main.map((r) => r.scenario))]) {
   for (const r of rows) {
     console.log(
       `  ${r.framework.padEnd(12)} ${String(r.rps).padStart(9)} rps  (median ${String(r.rpsMedian).padStart(8)}, ` +
-      `${r.medianToBestPct}% of best)   p50 ${String(r.p50).padStart(6)} p95 ${String(r.p95).padStart(6)} ` +
+      `${r.medianToBestPct}% of best, ${r.repsWithin20PctOfBest}/${r.usableRepetitions} clean)   ` +
+      `p50 ${String(r.p50).padStart(6)} p95 ${String(r.p95).padStart(6)} ` +
       `p99 ${String(r.p99).padStart(6)} ms` + (r.nonOkTotal ? `   NON-200: ${r.nonOkTotal}` : '') +
       (r.errors.length ? `   ERR ${r.errors.join(', ')}` : ''));
   }
