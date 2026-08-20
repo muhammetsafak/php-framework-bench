@@ -51,6 +51,14 @@ for fw in "${FRAMEWORKS[@]}"; do
   docker run -d --name pfb-nginx --network "$NET" --network-alias nginx pfb/nginx >/dev/null
   sleep 4
 
+  # Two different questions, two measurements.
+  #   cold: the very first request a fresh container serves, with an empty
+  #         opcache — what a deploy costs the unlucky first visitor.
+  #   warm: the same request once opcache is filled — what every later visitor
+  #         pays. The gap between them is the framework's compile bill.
+  cold=$(docker run --rm --network "$NET" --entrypoint curl pfb/load -s http://nginx/introspect)
+  docker run --rm --network "$NET" pfb/load \
+    "oha -z 5s -c 16 --no-tui --output-format json http://nginx/introspect" >/dev/null 2>&1 || true
   introspect=$(docker run --rm --network "$NET" --entrypoint curl pfb/load -s http://nginx/introspect)
   vendor_bytes=$(docker exec pfb-app sh -c 'du -sb /app/vendor 2>/dev/null | cut -f1' || echo 0)
   vendor_files=$(docker exec pfb-app sh -c 'find /app/vendor -type f 2>/dev/null | wc -l' || echo 0)
@@ -64,6 +72,7 @@ for fw in "${FRAMEWORKS[@]}"; do
   jq -n \
     --arg fw "$fw" \
     --argjson introspect "$introspect" \
+    --argjson cold "$cold" \
     --argjson vendorBytes "${vendor_bytes:-0}" \
     --argjson vendorFiles "${vendor_files:-0}" \
     --argjson appBytes "${app_bytes:-0}" \
@@ -72,11 +81,11 @@ for fw in "${FRAMEWORKS[@]}"; do
     --argjson installMs "$install_ms" \
     '{framework: $fw, vendorBytes: $vendorBytes, vendorFiles: $vendorFiles, appBytes: $appBytes,
       imageBytes: $imageBytes, composerPackages: $packages, composerInstallMs: $installMs,
-      request: $introspect}' >> "$OUT/static.json.tmp"
+      request: $introspect, coldRequest: $cold}' >> "$OUT/static.json.tmp"
 done
 echo ']' >> "$OUT/static.json.tmp"
 jq -s '.[0]' "$OUT/static.json.tmp" > "$OUT/static.json" 2>/dev/null || mv "$OUT/static.json.tmp" "$OUT/static.json"
 rm -f "$OUT/static.json.tmp"
 docker rm -f pfb-app pfb-nginx >/dev/null 2>&1 || true
 log "wrote $OUT/static.json"
-jq -r '.[] | "\(.framework)\t\(.composerPackages) pkgs\t\(.vendorBytes/1048576|floor) MB\t\(.vendorFiles) files\t\(.request.includedFiles) included\t\(.request.bootMs) ms boot"' "$OUT/static.json"
+jq -r '.[] | "\(.framework)\t\(.composerPackages) pkgs\t\((.vendorBytes/104857.6|round)/10) MB\t\(.vendorFiles) files\t\(.request.includedFiles) included\twarm \(.request.bootMs) ms\tcold \(.coldRequest.bootMs) ms"' "$OUT/static.json"

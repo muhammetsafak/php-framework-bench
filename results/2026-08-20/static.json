@@ -1,0 +1,163 @@
+[
+  {
+    "framework": "laravel",
+    "vendorBytes": 31020818,
+    "vendorFiles": 6447,
+    "appBytes": 31936355,
+    "imageBytes": 536920285,
+    "composerPackages": 76,
+    "composerInstallMs": 1177,
+    "request": {
+      "framework": "laravel",
+      "includedFiles": 359,
+      "peakMemoryBytes": 719800,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 1.261
+    },
+    "coldRequest": {
+      "framework": "laravel",
+      "includedFiles": 359,
+      "peakMemoryBytes": 4461848,
+      "peakMemoryRealBytes": 8388608,
+      "bootMs": 72.238
+    }
+  },
+  {
+    "framework": "symfony",
+    "vendorBytes": 16610574,
+    "vendorFiles": 3362,
+    "appBytes": 17355457,
+    "imageBytes": 523581494,
+    "composerPackages": 51,
+    "composerInstallMs": 944,
+    "request": {
+      "framework": "symfony",
+      "includedFiles": 224,
+      "peakMemoryBytes": 529864,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 0.692
+    },
+    "coldRequest": {
+      "framework": "symfony",
+      "includedFiles": 224,
+      "peakMemoryBytes": 2406880,
+      "peakMemoryRealBytes": 4194304,
+      "bootMs": 35.661
+    }
+  },
+  {
+    "framework": "codeigniter",
+    "vendorBytes": 4778902,
+    "vendorFiles": 781,
+    "appBytes": 5246016,
+    "imageBytes": 513189050,
+    "composerPackages": 3,
+    "composerInstallMs": 554,
+    "request": {
+      "framework": "codeigniter",
+      "includedFiles": 96,
+      "peakMemoryBytes": 548168,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 1.038
+    },
+    "coldRequest": {
+      "framework": "codeigniter",
+      "includedFiles": 96,
+      "peakMemoryBytes": 1595544,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 22.153
+    }
+  },
+  {
+    "framework": "yii2",
+    "vendorBytes": 35740175,
+    "vendorFiles": 2927,
+    "appBytes": 36343745,
+    "imageBytes": 542911373,
+    "composerPackages": 25,
+    "composerInstallMs": 902,
+    "request": {
+      "framework": "yii2",
+      "includedFiles": 62,
+      "peakMemoryBytes": 834888,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 0.45
+    },
+    "coldRequest": {
+      "framework": "yii2",
+      "includedFiles": 64,
+      "peakMemoryBytes": 1534272,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 17.412
+    }
+  },
+  {
+    "framework": "phalcon",
+    "vendorBytes": 48577,
+    "vendorFiles": 12,
+    "appBytes": 93557,
+    "imageBytes": 519834624,
+    "composerPackages": 0,
+    "composerInstallMs": 230,
+    "request": {
+      "framework": "phalcon",
+      "includedFiles": 7,
+      "peakMemoryBytes": 514448,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 0.408
+    },
+    "coldRequest": {
+      "framework": "phalcon",
+      "includedFiles": 7,
+      "peakMemoryBytes": 597240,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 2.186
+    }
+  },
+  {
+    "framework": "laminas",
+    "vendorBytes": 8102511,
+    "vendorFiles": 1362,
+    "appBytes": 10787884,
+    "imageBytes": 518635884,
+    "composerPackages": 23,
+    "composerInstallMs": 587,
+    "request": {
+      "framework": "laminas",
+      "includedFiles": 269,
+      "peakMemoryBytes": 621336,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 0.787
+    },
+    "coldRequest": {
+      "framework": "laminas",
+      "includedFiles": 269,
+      "peakMemoryBytes": 1895320,
+      "peakMemoryRealBytes": 4194304,
+      "bootMs": 27.744
+    }
+  },
+  {
+    "framework": "slim",
+    "vendorBytes": 913183,
+    "vendorFiles": 229,
+    "appBytes": 969076,
+    "imageBytes": 509503505,
+    "composerPackages": 12,
+    "composerInstallMs": 462,
+    "request": {
+      "framework": "slim",
+      "includedFiles": 79,
+      "peakMemoryBytes": 407400,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 0.348
+    },
+    "coldRequest": {
+      "framework": "slim",
+      "includedFiles": 83,
+      "peakMemoryBytes": 790216,
+      "peakMemoryRealBytes": 2097152,
+      "bootMs": 7.916
+    }
+  }
+]

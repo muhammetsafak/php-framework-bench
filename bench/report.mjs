@@ -64,6 +64,15 @@ for (const name of readdirSync(rawDir)) {
     p50: ms(json.latencyPercentiles?.p50),
     p95: ms(json.latencyPercentiles?.p95),
     p99: ms(json.latencyPercentiles?.p99),
+    // Carried as raw evidence, NOT published as framework properties: oha
+    // counts the connections still in flight when the deadline hits as
+    // requests, so `mean` and `slowest` are contaminated by them. The
+    // giveaway is that `slowest * rps` comes out at 59-65 million across every
+    // candidate and three different scenarios — a quantity that cannot depend
+    // on the framework. p50/p95/p99 are unaffected and stable across
+    // repetitions and concurrency levels, so those are what the report quotes.
+    p999: ms(json.latencyPercentiles?.['p99.9']),
+    mean: ms(json.summary?.average),
     worst: ms(json.summary?.slowest),
     total,
     nonOk: total - (codes['200'] ?? 0),
@@ -114,7 +123,11 @@ for (const [k, rs] of groups) {
     repsWithin20PctOfBest: rpsValues.filter((v) => v >= best.rps * 0.8).length,
     bestRep: best.rep,
     hostCapacityAtBestRun: round(probeRatio, 3),
-    p50: best.p50, p95: best.p95, p99: best.p99, worst: best.worst,
+    p50: best.p50, p95: best.p95, p99: best.p99, p999: best.p999,
+    mean: best.mean, worst: best.worst,
+    // Ratio of mean to p50: 1 means no queueing tail worth speaking of, a large
+    // value means most requests are fast and a few are catastrophically slow.
+    tailFactor: best.p50 ? round(best.mean / best.p50, 1) : null,
     nonOkTotal: good.reduce((a, r) => a + (r.nonOk ?? 0), 0),
     errors: [...new Set(good.flatMap((r) => r.errors))],
   });
@@ -142,11 +155,14 @@ writeFileSync(join(dir, 'summary.json'),
   JSON.stringify({ stamp, estimator: 'best-of-N with median and spread', probeSummary, summary, anomalies, staticMetrics }, null, 2));
 
 const cols = ['tag', 'framework', 'scenario', 'connections', 'rps', 'rpsMedian', 'rpsWorst',
-  'medianToBestPct', 'repsWithin20PctOfBest', 'p50', 'p95', 'p99', 'worst', 'usableRepetitions',
-  'nonOkTotal', 'hostCapacityAtBestRun'];
+  'medianToBestPct', 'repsWithin20PctOfBest', 'p50', 'p95', 'p99', 'p999', 'mean', 'worst',
+  'tailFactor', 'usableRepetitions', 'nonOkTotal', 'hostCapacityAtBestRun'];
 writeFileSync(join(dir, 'summary.csv'),
   [cols.join(','), ...summary.map((r) => cols.map((c) => r[c] ?? '').join(','))].join('\n') + '\n');
 
+console.log('latency: p50/p95/p99 are the published figures. mean and max are contaminated by the\n' +
+  '         connections oha aborts at the deadline (64 per run) — max*rps is ~61M for every\n' +
+  '         candidate, so max carries no information about the framework. Kept as evidence only.\n');
 console.log(`host capacity probe: best ${probeSummary.best} rps, median ${probeSummary.median}, ` +
   `worst ${probeSummary.worst} (${Math.round(probeSummary.worstAsFractionOfBest * 100)}% of best) over ${probeSummary.samples} samples`);
 
@@ -158,8 +174,9 @@ for (const s of [...new Set(main.map((r) => r.scenario))]) {
     console.log(
       `  ${r.framework.padEnd(12)} ${String(r.rps).padStart(9)} rps  (median ${String(r.rpsMedian).padStart(8)}, ` +
       `${r.medianToBestPct}% of best, ${r.repsWithin20PctOfBest}/${r.usableRepetitions} clean)   ` +
-      `p50 ${String(r.p50).padStart(6)} p95 ${String(r.p95).padStart(6)} ` +
-      `p99 ${String(r.p99).padStart(6)} ms` + (r.nonOkTotal ? `   NON-200: ${r.nonOkTotal}` : '') +
+      `p50 ${String(r.p50).padStart(6)} p99 ${String(r.p99).padStart(6)} ` +
+      `p99.9 ${String(r.p999).padStart(8)} mean ${String(r.mean).padStart(7)} max ${String(r.worst).padStart(9)} ms` +
+      (r.nonOkTotal ? `   NON-200: ${r.nonOkTotal}` : '') +
       (r.errors.length ? `   ERR ${r.errors.join(', ')}` : ''));
   }
 }
