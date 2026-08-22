@@ -1,0 +1,255 @@
+{
+  "stamp": "2026-08-22",
+  "rows": [
+    {
+      "framework": "laravel",
+      "variant": "none",
+      "target": "",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 76.314,
+      "fpmReadyMs": 415,
+      "includedFiles": 359,
+      "peakMemoryBytes": 4461848,
+      "preload": null
+    },
+    {
+      "framework": "laravel",
+      "variant": "classmap",
+      "target": "/bench-preload-classmap.php",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 13.983,
+      "fpmReadyMs": 2755,
+      "includedFiles": 56,
+      "peakMemoryBytes": 3720688,
+      "preload": {
+        "target": "/bench-preload-classmap.php",
+        "ok": 4721,
+        "failed": 0,
+        "missing": 0,
+        "fatal": null,
+        "preloadMs": 262.352,
+        "opcacheUsedBytes": 35116264
+      }
+    },
+    {
+      "framework": "symfony",
+      "variant": "none",
+      "target": "",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 35.576,
+      "fpmReadyMs": 404,
+      "includedFiles": 224,
+      "peakMemoryBytes": 2406880,
+      "preload": null
+    },
+    {
+      "framework": "symfony",
+      "variant": "official",
+      "target": "/app/var/cache/prod/App_KernelProdContainer.preload.php",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 2.504,
+      "fpmReadyMs": 364,
+      "includedFiles": 31,
+      "peakMemoryBytes": 699040,
+      "preload": {
+        "target": "/app/var/cache/prod/App_KernelProdContainer.preload.php",
+        "ok": 0,
+        "failed": 0,
+        "missing": 0,
+        "fatal": null,
+        "preloadMs": 52.009,
+        "opcacheUsedBytes": 35116264
+      }
+    },
+    {
+      "framework": "symfony",
+      "variant": "classmap",
+      "target": "/bench-preload-classmap.php",
+      "ready": false
+    },
+    {
+      "framework": "codeigniter",
+      "variant": "none",
+      "target": "",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 20.755,
+      "fpmReadyMs": 342,
+      "includedFiles": 96,
+      "peakMemoryBytes": 1595544,
+      "preload": null
+    },
+    {
+      "framework": "codeigniter",
+      "variant": "official",
+      "target": "/app/preload.php",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 3.13,
+      "fpmReadyMs": 330,
+      "includedFiles": 37,
+      "peakMemoryBytes": 677984,
+      "preload": {
+        "target": "/app/preload.php",
+        "ok": 0,
+        "failed": 0,
+        "missing": 0,
+        "fatal": null,
+        "preloadMs": 26.583,
+        "opcacheUsedBytes": 35116264
+      }
+    },
+    {
+      "framework": "codeigniter",
+      "variant": "classmap",
+      "target": "/bench-preload-classmap.php",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 5.287,
+      "fpmReadyMs": 324,
+      "includedFiles": 24,
+      "peakMemoryBytes": 724400,
+      "preload": {
+        "target": "/bench-preload-classmap.php",
+        "ok": 479,
+        "failed": 0,
+        "missing": 0,
+        "fatal": null,
+        "preloadMs": 30.421,
+        "opcacheUsedBytes": 35116264
+      }
+    },
+    {
+      "framework": "yii2",
+      "variant": "none",
+      "target": "",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 16.985,
+      "fpmReadyMs": 339,
+      "includedFiles": 64,
+      "peakMemoryBytes": 1534272,
+      "preload": null
+    },
+    {
+      "framework": "yii2",
+      "variant": "classmap",
+      "target": "/bench-preload-classmap.php",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 4.796,
+      "fpmReadyMs": 352,
+      "includedFiles": 22,
+      "peakMemoryBytes": 971232,
+      "preload": {
+        "target": "/bench-preload-classmap.php",
+        "ok": 992,
+        "failed": 0,
+        "missing": 0,
+        "fatal": null,
+        "preloadMs": 49.276,
+        "opcacheUsedBytes": 35116264
+      }
+    },
+    {
+      "framework": "phalcon",
+      "variant": "none",
+      "target": "",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 2.679,
+      "fpmReadyMs": 319,
+      "includedFiles": 7,
+      "peakMemoryBytes": 597240,
+      "preload": null
+    },
+    {
+      "framework": "phalcon",
+      "variant": "classmap",
+      "target": "/bench-preload-classmap.php",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 1.992,
+      "fpmReadyMs": 362,
+      "includedFiles": 6,
+      "peakMemoryBytes": 568224,
+      "preload": {
+        "target": "/bench-preload-classmap.php",
+        "ok": 3,
+        "failed": 0,
+        "missing": 0,
+        "fatal": null,
+        "preloadMs": 0.827,
+        "opcacheUsedBytes": 35116264
+      }
+    },
+    {
+      "framework": "laminas",
+      "variant": "none",
+      "target": "",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 26.703,
+      "fpmReadyMs": 359,
+      "includedFiles": 269,
+      "peakMemoryBytes": 1895320,
+      "preload": null
+    },
+    {
+      "framework": "laminas",
+      "variant": "classmap",
+      "target": "/bench-preload-classmap.php",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 3.806,
+      "fpmReadyMs": 352,
+      "includedFiles": 43,
+      "peakMemoryBytes": 1207872,
+      "preload": {
+        "target": "/bench-preload-classmap.php",
+        "ok": 1195,
+        "failed": 0,
+        "missing": 0,
+        "fatal": null,
+        "preloadMs": 42.712,
+        "opcacheUsedBytes": 35116264
+      }
+    },
+    {
+      "framework": "slim",
+      "variant": "none",
+      "target": "",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 7.463,
+      "fpmReadyMs": 331,
+      "includedFiles": 83,
+      "peakMemoryBytes": 790216,
+      "preload": null
+    },
+    {
+      "framework": "slim",
+      "variant": "classmap",
+      "target": "/bench-preload-classmap.php",
+      "ready": true,
+      "repeats": 3,
+      "coldBootMs": 1.864,
+      "fpmReadyMs": 359,
+      "includedFiles": 9,
+      "peakMemoryBytes": 572432,
+      "preload": {
+        "target": "/bench-preload-classmap.php",
+        "ok": 138,
+        "failed": 0,
+        "missing": 0,
+        "fatal": null,
+        "preloadMs": 4.316,
+        "opcacheUsedBytes": 35116264
+      }
+    }
+  ]
+}
