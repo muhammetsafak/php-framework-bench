@@ -1,0 +1,61 @@
+{
+  "stamp": "2026-08-22",
+  "framework": "laravel",
+  "rows": [
+    {
+      "variant": "none",
+      "filter": "",
+      "ready": true,
+      "coldBootMs": 68.369,
+      "fpmReadyMs": 382,
+      "includedFiles": 359,
+      "compiled": 0,
+      "skipped": 0,
+      "preloadMs": null
+    },
+    {
+      "variant": "framework",
+      "filter": "#/vendor/laravel/framework/#",
+      "ready": true,
+      "coldBootMs": 38.011,
+      "fpmReadyMs": 1553,
+      "includedFiles": 183,
+      "compiled": 1592,
+      "skipped": 3129,
+      "preloadMs": 74.673
+    },
+    {
+      "variant": "framework-symfony",
+      "filter": "#/vendor/(laravel/framework|symfony)/#",
+      "ready": true,
+      "coldBootMs": 28.484,
+      "fpmReadyMs": 1538,
+      "includedFiles": 132,
+      "compiled": 2686,
+      "skipped": 2035,
+      "preloadMs": 119.018
+    },
+    {
+      "variant": "framework-symfony-psr",
+      "filter": "#/vendor/(laravel/framework|symfony|psr|nesbot|carbon)/#",
+      "ready": true,
+      "coldBootMs": 12.77,
+      "fpmReadyMs": 1514,
+      "includedFiles": 82,
+      "compiled": 2809,
+      "skipped": 1912,
+      "preloadMs": 126.536
+    },
+    {
+      "variant": "vendor",
+      "filter": "",
+      "ready": true,
+      "coldBootMs": 10.962,
+      "fpmReadyMs": 2691,
+      "includedFiles": 56,
+      "compiled": 4721,
+      "skipped": 0,
+      "preloadMs": 195.437
+    }
+  ]
+}
